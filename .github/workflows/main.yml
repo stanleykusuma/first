@@ -1,0 +1,15 @@
+name: FIRST
+
+on:
+  workflow_dispatch:
+
+jobs:
+  buka-terminal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Siapkan Akses SSH untuk PuTTY
+        run: |
+          echo "runner:123456" | sudo chpasswd
+          sudo systemctl start ssh
+          ssh -p 443 -o StrictHostKeyChecking=no -R0:localhost:22 tcp@a.pinggy.io
